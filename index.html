@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MGC Syllabus — Mymensingh Government College</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-dark: #0d3d2b;
+    --green-mid: #155e3e;
+    --green-light: #1e8a57;
+    --gold: #c9a227;
+    --gold-light: #f0d278;
+    --cream: #fdf8ee;
+    --white: #ffffff;
+    --text-dark: #1a1a1a;
+    --text-mid: #444;
+    --text-light: #777;
+    --border: #d9e8d4;
+    --row-alt: #f4fbf7;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 60%, var(--green-light) 100%);
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(201,162,39,0.15);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 10%;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 36px 24px 28px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .seal {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    font-size: 28px;
+  }
+  .header-text h1 {
+    font-size: clamp(1.3rem, 4vw, 1.9rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .header-text p {
+    margin-top: 6px;
+    font-size: 0.85rem;
+    opacity: 0.75;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .gold-bar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  }
+
+  /* ── SUBTITLE BANNER ── */
+  .sub-banner {
+    background: var(--green-dark);
+    color: var(--gold-light);
+    text-align: center;
+    padding: 10px 16px;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 16px 60px;
+  }
+
+  .section-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green-light);
+    margin-bottom: 14px;
+  }
+
+  /* ── SUBJECT TABS ── */
+  .tab-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  @media(max-width: 480px) {
+    .tab-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .tab-btn {
+    border: 2px solid var(--border);
+    background: white;
+    border-radius: 10px;
+    padding: 14px 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Inter', sans-serif;
+  }
+  .tab-btn:hover {
+    border-color: var(--green-light);
+    background: #f0faf5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(21,94,62,0.12);
+  }
+  .tab-btn.active {
+    border-color: var(--green-light);
+    background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+    color: white;
+    box-shadow: 0 6px 20px rgba(13,61,43,0.3);
+    transform: translateY(-2px);
+  }
+  .tab-btn .icon { font-size: 1.5rem; }
+  .tab-btn .label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .tab-btn.active .label { color: white; }
+  .tab-btn:not(.active) .label { color: var(--text-dark); }
+
+  /* ── SYLLABUS PANEL ── */
+  .syllabus-panel { display: none; }
+  .syllabus-panel.active { display: block; animation: fadeIn 0.3s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel-header {
+    background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+    color: white;
+    border-radius: 12px 12px 0 0;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .panel-header .p-icon { font-size: 1.8rem; }
+  .panel-header h2 { font-size: 1.25rem; font-weight: 700; }
+  .panel-header p { font-size: 0.78rem; opacity: 0.7; margin-top: 2px; }
+
+  .panel-body {
+    background: white;
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  /* ── TABLE ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+  }
+  thead tr {
+    background: var(--gold);
+    color: var(--green-dark);
+  }
+  thead th {
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:nth-child(even) { background: var(--row-alt); }
+  tbody td {
+    padding: 11px 14px;
+    vertical-align: top;
+    line-height: 1.6;
+    color: var(--text-mid);
+  }
+  tbody td:first-child {
+    font-weight: 600;
+    color: var(--green-dark);
+    white-space: nowrap;
+    border-right: 2px solid var(--border);
+    min-width: 130px;
+  }
+  .paper-badge {
+    display: inline-block;
+    background: var(--green-dark);
+    color: var(--gold-light);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 20px;
+    margin-bottom: 4px;
+    letter-spacing: 0.05em;
+  }
+  .paper-line { margin-bottom: 6px; }
+  .paper-line:last-child { margin-bottom: 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 0.73rem;
+    padding: 24px 16px;
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+  }
+  footer strong { color: var(--green-mid); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="seal">🏛️</div>
+    <div class="header-text">
+      <h1>Mymensingh Government College</h1>
+      <p>ময়মনসিংহ সরকারি কলেজ · পাঠ পরিকল্পনা ২০২৫–২০২৬</p>
+    </div>
+  </div>
+  <div class="gold-bar"></div>
+</header>
+
+<div class="sub-banner">Academic Syllabus — Higher Secondary Level</div>
+
+<main>
+  <p class="section-title">📚 Select a Subject</p>
+
+  <div class="tab-grid">
+    <button class="tab-btn active" onclick="showSubject('bangla')">
+      <span class="icon">📖</span>
+      <span class="label">বাংলা<br/>Bangla</span>
+    </button>
+    <button class="tab-btn" onclick="showSubject('english')">
+      <span class="icon">🔤</span>
+      <span class="label">English</span>
+    </button>
+    <button class="tab-btn" onclick="showSubject('math')">
+      <span class="icon">📐</span>
+      <span class="label">উচ্চতর গণিত<br/>Higher Math</span>
+    </button>
+    <button class="tab-btn" onclick="showSubject('physics')">
+      <span class="icon">⚡</span>
+      <span class="label">পদার্থবিজ্ঞান<br/>Physics</span>
+    </button>
+    <button class="tab-btn" onclick="showSubject('chemistry')">
+      <span class="icon">🧪</span>
+      <span class="label">রসায়ন<br/>Chemistry</span>
+    </button>
+    <button class="tab-btn" onclick="showSubject('biology')">
+      <span class="icon">🧬</span>
+      <span class="label">জীববিদ্যা<br/>Biology</span>
+    </button>
+  </div>
+
+  <!-- BANGLA -->
+  <div id="bangla" class="syllabus-panel active">
+    <div class="panel-header">
+      <span class="p-icon">📖</span>
+      <div>
+        <h2>বাংলা — Bangla</h2>
+        <p>Subject Code · Mymensingh Govt. College</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <table>
+        <thead><tr><th>Exam</th><th>Syllabus</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>অর্ধ-বার্ষিক পরীক্ষা<br/><small>Half Yearly</small></td>
+            <td>
+              <div class="paper-line"><span class="paper-badge">১ম পত্র</span><br/>
+                গদ্য: অপরিচিতা, বিলাসী, আমার পথ, মানবকল্যাণ<br/>
+                পদ্য: সোনার তরী, বিদ্রোহী, প্রতিদান, তাহারেই পড়ে মনে<br/>
+                উপন্যাস: লালসালু [অর্ধেক] · নাটক: সিরাজউদ্দৌলা [অর্ধেক]
+              </div>
+              <div class="paper-line"><span class="paper-badge">২য় পত্র</span><br/>
+                ব্যাকরণ: বাংলা উচ্চারণ, বাংলা বানান, শব্দ গঠন, ভাষার অপপ্রয়োগ ও শুদ্ধ প্রয়োগ<br/>
+                নির্মিতি: পারিভাষিক শব্দ, বঙ্গানুবাদ, ভাষণ ও প্রতিবেদন, ই-মেইল, এসএমএস, প্রবন্ধ রচনা
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>বার্ষিক পরীক্ষা<br/><small>Annual</small></td>
+            <td>
+              <div class="paper-line"><span class="paper-badge">১ম পত্র</span><br/>
+                গদ্য: মাসি-পিসি, বায়ান্নর দিনগুলি, রেইনকোট<br/>
+                পদ্য: আঠারো বছর বয়স, আমি কিংবদন্তির কথা বলছি, ফেব্রুয়ারি ১৯৬৯<br/>
+                উপন্যাস: লালসালু [অবশিষ্টাংশ] · নাটক: সিরাজউদ্দৌলা [অবশিষ্টাংশ]
+              </div>
+              <div class="paper-line"><span class="paper-badge">২য় পত্র</span><br/>
+                ব্যাকরণ: ব্যাকরণিক শব্দ শ্রেণি, বাক্য তত্ত্ব, শব্দ গঠন<br/>
+                নির্মিতি: পত্র লিখন ও আবেদন পত্র, সংলাপ রচনা, সারাংশ, সারমর্ম, সার সংক্ষেপ, প্রবন্ধ রচনা
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>প্রাক নির্বাচনী পরীক্ষা<br/><small>Pre-test</small></td>
+            <td><span class="paper-badge">১ম পত্র</span> ১ম পত্রের সম্পূর্ণ সিলেবাস</td>
+          </tr>
+          <tr>
+            <td>নির্বাচনী পরীক্ষা<br/><small>Test Exam</small></td>
+            <td><span class="paper-badge">২য় পত্র</span> ২য় পত্রের সম্পূর্ণ সিলেবাস</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ENGLISH -->
+  <div id="english" class="syllabus-panel">
+    <div class="panel-header">
+      <span class="p-icon">🔤</span>
+      <div>
+        <h2>English</h2>
+        <p>Subject · Mymensingh Govt. College</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <table>
+        <thead><tr><th>Exam</th><th>Syllabus</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Half Yearly Exam</td>
+            <td>
+              <div class="paper-line"><span class="paper-badge">Text</span> Unit 1 – 4</div>
+              <div class="paper-line"><span class="paper-badge">Grammar</span>
+                (i) Articles &nbsp;(ii) Right forms of verbs &nbsp;(iii) Fill in the blanks with suitable words/phrases<br/>
+                (iv) Preposition &nbsp;(v) Fill in the blanks with/without clues
+              </div>
+              <div class="paper-line"><span class="paper-badge">Writings</span>
+                (i) Paragraphs First Paper &nbsp;(ii) Story writings &nbsp;(iii) Formal Letters
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Annual Exam</td>
+            <td>
+              <div class="paper-line"><span class="paper-badge">Text</span> Unit 5 – 9</div>
+              <div class="paper-line"><span class="paper-badge">Re-arrange</span> All Discussed in the classroom</div>
+              <div class="paper-line"><span class="paper-badge">Grammar</span>
+                (i) Completing sentences &nbsp;(ii) Transformation of sentences &nbsp;(iii) Narration<br/>
+                (iv) Modifiers &nbsp;(v) Synonym and antonyms &nbsp;(vi) Fill in the blanks with/without clues
+              </div>
+              <div class="paper-line"><span class="paper-badge">Writings</span>
+                (i) Graph/Charts &nbsp;(ii) Appreciating short stories/poems &nbsp;(iii) Report writing
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Pre-test Exam</td>
+            <td><span class="paper-badge">1st Paper</span> Whole Syllabus (Based on Board Question Pattern)</td>
+          </tr>
+          <tr>
+            <td>Test Exam</td>
+            <td><span class="paper-badge">2nd Paper</span> Whole Syllabus (Based on Board Question Pattern)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- HIGHER MATH -->
+  <div id="math" class="syllabus-panel">
+    <div class="panel-header">
+      <span class="p-icon">📐</span>
+      <div>
+        <h2>উচ্চতর গণিত — Higher Math</h2>
+        <p>Subject · Mymensingh Govt. College</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <table>
+        <thead><tr><th>Exam</th><th>Syllabus</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>অর্ধ-বার্ষিক পরীক্ষা<br/><small>Half Yearly</small></td>
+            <td>
+              <div class="paper-line"><span class="paper-badge">ক বিভাগ</span> বীজগণিত ও জ্যামিতি<br/>
+                ১ম পত্র: ১ম, ২য়, ৩য়, ৫ম · ২য় পত্র: ১ম, ৬ষ্ঠ (৬.১)
+              </div>
+              <div class="paper-line"><span class="paper-badge">খ বিভাগ</span> ত্রিকোণমিতি ও ক্যালকুলাস<br/>
+                ১ম পত্র: ৬ষ্ঠ, ৭ম (৭.১, ৭.২, ৭.৩), ৯ম (৯.১, ৯.২, ৯.৩, ৯.৪), ১০ম (১০.১, ১০.২, ১০.৩, ১০.৪)
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>বার্ষিক পরীক্ষা<br/><small>Annual</small></td>
+            <td>
+              <div class="paper-line"><span class="paper-badge">১ম পত্র</span> সম্পূর্ণ সিলেবাস</div>
+              <div class="paper-line"><span class="paper-badge">২য় পত্র</span> ১ম ও ৬ষ্ঠ অধ্যায় সম্পূর্ণ</div>
+            </td>
+          </tr>
+          <tr>
+            <td>প্রাক নির্বাচনী পরীক্ষা<br/><small>Pre-test</small></td>
+            <td><span class="paper-badge">১ম পত্র</span> ১ম পত্রের সম্পূর্ণ সিলেবাস</td>
+          </tr>
+          <tr>
+            <td>নির্বাচনী পরীক্ষা<br/><small>Test Exam</small></td>
+            <td><span class="paper-badge">২য় পত্র</span> ২য় পত্রের সম্পূর্ণ সিলেবাস</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PHYSICS -->
+  <div id="physics" class="syllabus-panel">
+    <div class="panel-header">
+      <span class="p-icon">⚡</span>
+      <div>
+        <h2>পদার্থবিজ্ঞান — Physics</h2>
+        <p>Subject · Mymensingh Govt. College</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <table>
+        <thead><tr><th>Exam</th><th>Syllabus</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>অর্ধ-বার্ষিক পরীক্ষা<br/><small>Half Yearly</small></td>
+            <td>
+              <div class="paper-line"><span class="paper-badge">১ম পত্র</span> ১ম, ২য়, ৩য় ও ১০ম অধ্যায়</div>
+              <div class="paper-line"><span class="paper-badge">২য় পত্র</span> ১ম, ২য় অধ্যায়</div>
+            </td>
+          </tr>
+          <tr>
+            <td>বার্ষিক পরীক্ষা<br/><small>Annual</small></td>
+            <td>
+              <div class="paper-line"><span class="paper-badge">১ম পত্র</span> ২য়, ৪র্থ থেকে ৬ষ্ঠ অধ্যায়</div>
+              <div class="paper-line"><span class="paper-badge">২য় পত্র</span> ১ম, ৩য় থেকে ৫ম অধ্যায়</div>
+            </td>
+          </tr>
+          <tr>
+            <td>প্রাক নির্বাচনী পরীক্ষা<br/><small>Pre-test</small></td>
+            <td><span class="paper-badge">১ম পত্র</span> ১ম পত্রের সম্পূর্ণ সিলেবাস</td>
+          </tr>
+          <tr>
+            <td>নির্বাচনী পরীক্ষা<br/><small>Test Exam</small></td>
+            <td><span class="paper-badge">২য় পত্র</span> ২য় পত্রের সম্পূর্ণ সিলেবাস</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CHEMISTRY -->
+  <div id="chemistry" class="syllabus-panel">
+    <div class="panel-header">
+      <span class="p-icon">🧪</span>
+      <div>
+        <h2>রসায়ন — Chemistry</h2>
+        <p>Subject · Mymensingh Govt. College</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <table>
+        <thead><tr><th>Exam</th><th>Syllabus</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>অর্ধ-বার্ষিক পরীক্ষা<br/><small>Half Yearly</small></td>
+            <td>
+              <div class="paper-line"><span class="paper-badge">১ম পত্র</span> ১ম, ২য় ও ৩য় অধ্যায়</div>
+              <div class="paper-line"><span class="paper-badge">২য় পত্র</span> ১ম অধ্যায়</div>
+            </td>
+          </tr>
+          <tr>
+            <td>বার্ষিক পরীক্ষা<br/><small>Annual</small></td>
+            <td>
+              <div class="paper-line"><span class="paper-badge">১ম পত্র</span> ১ম থেকে ৪র্থ অধ্যায়</div>
+              <div class="paper-line"><span class="paper-badge">২য় পত্র</span> ১ম ও ৩য় অধ্যায়</div>
+            </td>
+          </tr>
+          <tr>
+            <td>প্রাক নির্বাচনী পরীক্ষা<br/><small>Pre-test</small></td>
+            <td><span class="paper-badge">১ম পত্র</span> ১ম পত্রের সম্পূর্ণ সিলেবাস</td>
+          </tr>
+          <tr>
+            <td>নির্বাচনী পরীক্ষা<br/><small>Test Exam</small></td>
+            <td><span class="paper-badge">২য় পত্র</span> ২য় পত্রের সম্পূর্ণ সিলেবাস</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- BIOLOGY -->
+  <div id="biology" class="syllabus-panel">
+    <div class="panel-header">
+      <span class="p-icon">🧬</span>
+      <div>
+        <h2>জীববিদ্যা — Biology</h2>
+        <p>Subject · Mymensingh Govt. College</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <table>
+        <thead><tr><th>Exam</th><th>Syllabus</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>অর্ধ-বার্ষিক পরীক্ষা<br/><small>Half Yearly</small></td>
+            <td>
+              <div class="paper-line"><span class="paper-badge">১ম পত্র</span> ১ম হতে ৩য় অধ্যায়</div>
+              <div class="paper-line"><span class="paper-badge">২য় পত্র</span> ১ম হতে ৩য় অধ্যায়</div>
+            </td>
+          </tr>
+          <tr>
+            <td>বার্ষিক পরীক্ষা<br/><small>Annual</small></td>
+            <td>
+              <div class="paper-line"><span class="paper-badge">১ম পত্র</span> ৪র্থ হতে ৬ষ্ঠ অধ্যায়</div>
+              <div class="paper-line"><span class="paper-badge">২য় পত্র</span> ৪র্থ হতে ৭ম অধ্যায়</div>
+            </td>
+          </tr>
+          <tr>
+            <td>প্রাক নির্বাচনী পরীক্ষা<br/><small>Pre-test</small></td>
+            <td>
+              <div class="paper-line"><span class="paper-badge">১ম পত্র</span> ৭ম হতে ৯ম অধ্যায়</div>
+              <div class="paper-line"><span class="paper-badge">২য় পত্র</span> ৮ম হতে ১২তম অধ্যায়</div>
+            </td>
+          </tr>
+          <tr>
+            <td>নির্বাচনী পরীক্ষা<br/><small>Test Exam</small></td>
+            <td>
+              <div class="paper-line"><span class="paper-badge">১ম পত্র</span> ১ম পত্রের সম্পূর্ণ সিলেবাস</div>
+              <div class="paper-line"><span class="paper-badge">২য় পত্র</span> ২য় পত্রের সম্পূর্ণ সিলেবাস</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>Mymensingh Government College</strong> · ময়মনসিংহ সরকারি কলেজ<br/>
+  পাঠ পরিকল্পনা ২০২৫–২০২৬ · Academic Syllabus
+</footer>
+
+<script>
+  function showSubject(id) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.syllabus-panel').forEach(p => p.classList.remove('active'));
+
+    const idx = ['bangla','english','math','physics','chemistry','biology'].indexOf(id);
+    document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+    document.getElementById(id).classList.add('active');
+  }
+</script>
+</body>
+</html>
